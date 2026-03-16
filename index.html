@@ -1,0 +1,165 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="zh-Hant"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;分享好友領優惠&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="https://static.line-scdn.net/liff/edge/2/sdk.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-family: Arial, sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>max-width: 480px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin: 0 auto;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 24px 16px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>line-height: 1.6;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>h1 {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>p {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #555;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>button {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 14px 16px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#shareBtn {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #06c755;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#status {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #333;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>white-space: pre-wrap;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;h1&gt;分享好友領優惠&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;p&gt;點下方按鈕，把優惠資訊分享給好友。&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;button id="shareBtn" disabled&gt;分享給好友&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="status"&gt;初始化中...&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const LIFF_ID = "2009478378-aBZt5vsL";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>async function initLiff() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const statusEl = document.getElementById("status");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const shareBtn = document.getElementById("shareBtn");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>await liff.init({ liffId: LIFF_ID });</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!liff.isLoggedIn()) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>statusEl.textContent = "尚未登入，正在導向 LINE 登入...";</p>
+<p class="p1"><span class="Apple-converted-space">          </span>liff.login();</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!liff.isApiAvailable("shareTargetPicker")) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>statusEl.textContent = "目前環境不支援分享好友功能，請用 LINE App 開啟這個頁面。";</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>shareBtn.disabled = false;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>statusEl.textContent = "初始化完成，現在可以分享。";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>shareBtn.addEventListener("click", shareToFriends);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} catch (error) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>console.error(error);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>statusEl.textContent = "LIFF 初始化失敗：" + error;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>async function shareToFriends() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const statusEl = document.getElementById("status");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>statusEl.textContent = "正在開啟好友名單...";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const result = await liff.shareTargetPicker([</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{</p>
+<p class="p1"><span class="Apple-converted-space">            </span>type: "flex",</p>
+<p class="p1"><span class="Apple-converted-space">            </span>altText: "分享好友領優惠",</p>
+<p class="p1"><span class="Apple-converted-space">            </span>contents: {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>type: "bubble",</p>
+<p class="p1"><span class="Apple-converted-space">              </span>body: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>type: "box",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>layout: "vertical",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>spacing: "md",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>contents: [</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>type: "text",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>text: "好友專屬乘車優惠",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>weight: "bold",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>size: "xl",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>wrap: true</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>type: "text",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>text: "加入官方帳號，查看最新叫車與優惠資訊。",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>size: "sm",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>color: "#666666",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>wrap: true</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]</p>
+<p class="p1"><span class="Apple-converted-space">              </span>},</p>
+<p class="p1"><span class="Apple-converted-space">              </span>footer: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>type: "box",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>layout: "vertical",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>spacing: "sm",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>contents: [</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>type: "button",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>style: "primary",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>action: {</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>type: "uri",</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>label: "立即加入",</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>uri: "https://line.me/R/ti/p/@cu9420taxi"</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]</p>
+<p class="p1"><span class="Apple-converted-space">              </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>]);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (result) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>statusEl.textContent = "分享成功";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>statusEl.textContent = "你取消了分享";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} catch (error) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>console.error(error);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>statusEl.textContent = "分享失敗：" + error;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>initLiff();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
